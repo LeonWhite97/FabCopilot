@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-29 13:31:44",
+  "data_note": "本地压测，Mock LLM + 哈希 Embedding；不是生产流量，Token 成本和延迟随机器与模型变化",
+  "locust_stats": [
+    {
+      "method": "POST",
+      "name": "/api/v1/chat",
+      "request_count": 1958,
+      "failure_count": 0,
+      "median_ms": 220.0,
+      "avg_ms": 273.12747456588943,
+      "min_ms": 30.26179999960732,
+      "max_ms": 13767.815900000642,
+      "rps": 21.47,
+      "p50_ms": 220.0,
+      "p95_ms": 310.0,
+      "p99_ms": 850.0
+    },
+    {
+      "method": "GET",
+      "name": "/api/v1/health",
+      "request_count": 211,
+      "failure_count": 0,
+      "median_ms": 140.0,
+      "avg_ms": 148.894999052107,
+      "min_ms": 36.30050000083429,
+      "max_ms": 1484.429199999795,
+      "rps": 2.31,
+      "p50_ms": 140.0,
+      "p95_ms": 220.0,
+      "p99_ms": 260.0
+    }
+  ],
+  "summary": {
+    "total_requests": 2169,
+    "total_failures": 0,
+    "error_rate": 0.0,
+    "weighted_avg_latency_ms": 261.04,
+    "chat_p95_ms": 310.0,
+    "chat_p99_ms": 850.0,
+    "chat_p50_ms": 220.0,
+    "server_rag_p95_ms": 0.06,
+    "server_rag_avg_ms": 0.09
+  },
+  "trace_summary": {
+    "trace_events": 4130,
+    "http_requests": 2172,
+    "http_errors": 0,
+    "http_error_rate": 0.0,
+    "http_avg_latency_ms": 117.67,
+    "http_p95_latency_ms": 192.58,
+    "rag_requests": 1958,
+    "rag_refusal_rate": 0.0,
+    "cache_hit_rate": 0.9974,
+    "rag_avg_latency_ms": 0.09,
+    "rag_p95_latency_ms": 0.06,
+    "total_prompt_tokens": 517,
+    "total_completion_tokens": 388,
+    "avg_prompt_tokens": 0.3,
+    "avg_completion_tokens": 0.2,
+    "agent_runs": 0,
+    "agent_success_rate": 0.0,
+    "tool_calls": 0,
+    "tool_success_rate": 0.0
+  },
+  "uncached_rag_requests": 5,
+  "uncached_avg_prompt_tokens": 103.4,
+  "uncached_avg_completion_tokens": 77.6,
+  "token_cost_note": "本地 Mock 无真实计费；平均 token 即单次请求成本代理指标，生产按模型单价换算。"
+}

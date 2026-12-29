@@ -1,0 +1,11 @@
+﻿equipment_id,equipment_name,process,model,status,location
+EQ-ETCH-01,刻蚀机 1 号,刻蚀,ETCH-300,运行,A 区
+EQ-ETCH-02,刻蚀机 2 号,刻蚀,ETCH-300,运行,A 区
+EQ-BOND-01,键合机 1 号,键合,BOND-200,运行,B 区
+EQ-BOND-02,键合机 2 号,键合,BOND-200,待机,B 区
+EQ-LITHO-01,光刻机 1 号,光刻,LITHO-100,运行,C 区
+EQ-TEST-01,电测机 1 号,电测,TEST-50,运行,D 区
+EQ-AOI-01,AOI 检测机 1 号,AOI,AOI-800,运行,D 区
+EQ-BAKE-01,烘烤炉 1 号,烘烤,BAKE-10,运行,E 区
+EQ-MARK-01,打标机 1 号,打标,MARK-20,运行,E 区
+EQ-PACK-01,下料包装机,下料,PACK-10,运行,F 区

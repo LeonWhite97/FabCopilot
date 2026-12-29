@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-29 12:05:13",
+  "data_note": "本地故障注入验证，不等同于真实生产故障演练",
+  "total": 5,
+  "passed": 5,
+  "cases": [
+    {
+      "name": "vector_down_纯向量模式",
+      "fault_mode": "vector_down",
+      "passed": true,
+      "detail": {
+        "refused": true,
+        "refusal_reason": "outdated_version",
+        "degradations": [
+          "vector_down"
+        ]
+      }
+    },
+    {
+      "name": "vector_down_混合模式退化BM25",
+      "fault_mode": "vector_down",
+      "passed": true,
+      "detail": {
+        "refused": false,
+        "answer": "据《质量门禁与 BIN 字典规范》v2.0“3. 版本说明”：本版本自 2025-05-01 生效，替代 v1.0；新增 B40、B50、B60。 [1]",
+        "degradations": [
+          "vector_down"
+        ]
+      }
+    },
+    {
+      "name": "rerank_timeout退化为RRF排序",
+      "fault_mode": "rerank_timeout",
+      "passed": true,
+      "detail": {
+        "refused": false,
+        "answer": "据《质量门禁与 BIN 字典规范》v2.0“3. 版本说明”：本版本自 2025-05-01 生效，替代 v1.0；新增 B40、B50、B60。 [1]",
+        "degradations": [
+          "rerank_timeout"
+        ]
+      }
+    },
+    {
+      "name": "llm_timeout退化为抽取式Mock",
+      "fault_mode": "llm_timeout",
+      "passed": true,
+      "detail": {
+        "refused": false,
+        "llm_fallback": true,
+        "model": "mock_fallback",
+        "degradations": [
+          "llm_fallback"
+        ]
+      }
+    },
+    {
+      "name": "tool_timeout工具失败转人工确认",
+      "fault_mode": "tool_timeout",
+      "passed": true,
+      "detail": {
+        "status": "pending_approval",
+        "requires_human_approval": true,
+        "error_count": 4,
+        "errors": [
+          "query_spc: TimeoutError: injected timeout for query_spc",
+          "trace_batch: TimeoutError: injected timeout for trace_batch",
+          "compare_batches: TimeoutError: injected timeout for compare_batches",
+          "create_report_draft: TimeoutError: injected timeout for create_report_draft"
+        ],
+        "findings": [
+          "SPC 查询工具失败（TimeoutError: injected timeout for query_spc），告警证据缺失，按未知风险人工确认。",
+          "批次追溯工具失败（TimeoutError: injected timeout for trace_batch），影响范围暂无法确认，按未知风险人工确认。",
+          "同条件对比工具失败（TimeoutError: injected timeout for compare_batches），无法判断是否共性异常，按未知风险人工确认。",
+          "知识库命中现行依据：《SPC 规则引擎操作手册》v1.0 3. 告警处置；《质量门禁与 BIN 字典规范》v2.0 2. 质量门禁；《SPC 规则引擎操作手册》v1.0 1. 功能范围。"
+        ]
+      }
+    }
+  ]
+}

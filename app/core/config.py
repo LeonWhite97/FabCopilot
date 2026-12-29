@@ -1,0 +1,56 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    app_name: str = "FabCopilot"
+    app_env: str = "development"
+    app_host: str = "0.0.0.0"
+    app_port: int = 8000
+    api_prefix: str = "/api/v1"
+    log_level: str = "INFO"
+
+    database_url: str = (
+        "postgresql+asyncpg://fabcopilot:fabcopilot@localhost:5432/fabcopilot"
+    )
+    redis_url: str = "redis://localhost:6379/0"
+
+    llm_provider: str = "mock"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "qwen2.5:7b-instruct"
+    openai_api_key: str | None = None
+    openai_base_url: str | None = None
+    llm_timeout_seconds: float = 60.0
+
+    embedding_model: str = "BAAI/bge-small-zh-v1.5"
+    embedding_provider: str = "hash"
+    embedding_dim: int = 256
+    reranker_model: str = "BAAI/bge-reranker-base"
+    reranker_provider: str = "lexical"
+
+    data_dir: str = "data"
+    index_dir: str = "data/index"
+    chunk_size: int = 700
+    chunk_overlap: int = 100
+    retrieval_top_k: int = 8
+    rerank_top_k: int = 5
+    min_evidence_score: float = 0.23
+
+    cors_origins: str = "http://localhost:8501,http://127.0.0.1:8501"
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [item.strip() for item in self.cors_origins.split(",") if item.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

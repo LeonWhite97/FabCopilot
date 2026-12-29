@@ -1,0 +1,632 @@
+{
+  "generated_at": "2026-12-29 12:00:50",
+  "data_note": "合成/脱敏模拟数据；本地基准，不代表生产指标",
+  "embedding_provider": "hash",
+  "llm_provider": "mock",
+  "judge_method": "local_token_overlap_heuristic（离线；RAGAS 可选）",
+  "ragas_available": false,
+  "qa_total": 120,
+  "retrieval_modes": [
+    {
+      "mode": "vector",
+      "total_questions": 120,
+      "expected_answer": 95,
+      "expected_refuse": 25,
+      "retrieval_hit_at_5": 0.9684,
+      "mrr_at_5": 0.9346,
+      "ndcg_at_5": 0.9191,
+      "context_precision_at_5": 0.52,
+      "context_recall_at_5": 0.9509,
+      "citation_accuracy": 0.9684,
+      "answer_f1": 0.2892,
+      "answer_recall": 0.7537,
+      "faithfulness": 0.7351,
+      "answer_success_rate": 0.7474,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "refusal_reason_accuracy": 0.96,
+      "overall_success_rate": 0.8,
+      "outdated_version_leaks": 0,
+      "permission_leaks": 0,
+      "avg_latency_ms": 8.97,
+      "p95_latency_ms": 11.55,
+      "avg_prompt_tokens": 75.8,
+      "avg_completion_tokens": 64.8,
+      "category_breakdown": {
+        "answerable": {
+          "count": 80,
+          "success_rate": 0.7375
+        },
+        "outdated": {
+          "count": 10,
+          "success_rate": 0.7
+        },
+        "permission": {
+          "count": 10,
+          "success_rate": 0.5
+        },
+        "unanswerable": {
+          "count": 20,
+          "success_rate": 1.0
+        }
+      },
+      "failures": [
+        {
+          "id": "Q003",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q011",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q016",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q019",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q029",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q030",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q033",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q036",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q039",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q041",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q042",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q043",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q044",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q053",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q054",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q055",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q064",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q067",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q072",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q075",
+          "category": "answerable",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "total_questions": 120,
+      "expected_answer": 95,
+      "expected_refuse": 25,
+      "retrieval_hit_at_5": 0.9895,
+      "mrr_at_5": 0.9456,
+      "ndcg_at_5": 0.934,
+      "context_precision_at_5": 0.5579,
+      "context_recall_at_5": 0.9719,
+      "citation_accuracy": 0.9895,
+      "answer_f1": 0.2901,
+      "answer_recall": 0.7566,
+      "faithfulness": 0.74,
+      "answer_success_rate": 0.7579,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "refusal_reason_accuracy": 0.96,
+      "overall_success_rate": 0.8083,
+      "outdated_version_leaks": 0,
+      "permission_leaks": 0,
+      "avg_latency_ms": 26.3,
+      "p95_latency_ms": 32.42,
+      "avg_prompt_tokens": 75.8,
+      "avg_completion_tokens": 64.6,
+      "category_breakdown": {
+        "answerable": {
+          "count": 80,
+          "success_rate": 0.75
+        },
+        "outdated": {
+          "count": 10,
+          "success_rate": 0.7
+        },
+        "permission": {
+          "count": 10,
+          "success_rate": 0.5
+        },
+        "unanswerable": {
+          "count": 20,
+          "success_rate": 1.0
+        }
+      },
+      "failures": [
+        {
+          "id": "Q003",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q011",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q016",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q019",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q023",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q029",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q030",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q033",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q036",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q041",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q043",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q044",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q053",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q054",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q055",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q064",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q067",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q072",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q075",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q077",
+          "category": "answerable",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "mode": "hybrid_rerank",
+      "total_questions": 120,
+      "expected_answer": 95,
+      "expected_refuse": 25,
+      "retrieval_hit_at_5": 1.0,
+      "mrr_at_5": 0.9709,
+      "ndcg_at_5": 0.9584,
+      "context_precision_at_5": 0.6274,
+      "context_recall_at_5": 0.9912,
+      "citation_accuracy": 1.0,
+      "answer_f1": 0.3198,
+      "answer_recall": 0.823,
+      "faithfulness": 0.7327,
+      "answer_success_rate": 0.8316,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "refusal_reason_accuracy": 1.0,
+      "overall_success_rate": 0.8667,
+      "outdated_version_leaks": 0,
+      "permission_leaks": 0,
+      "avg_latency_ms": 29.42,
+      "p95_latency_ms": 34.75,
+      "avg_prompt_tokens": 78.3,
+      "avg_completion_tokens": 63.7,
+      "category_breakdown": {
+        "answerable": {
+          "count": 80,
+          "success_rate": 0.8375
+        },
+        "outdated": {
+          "count": 10,
+          "success_rate": 0.7
+        },
+        "permission": {
+          "count": 10,
+          "success_rate": 0.5
+        },
+        "unanswerable": {
+          "count": 20,
+          "success_rate": 1.0
+        }
+      },
+      "failures": [
+        {
+          "id": "Q016",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q019",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q023",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q029",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q030",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q033",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q043",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q044",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q057",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q064",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q067",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q074",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q075",
+          "category": "answerable",
+          "reason": null
+        },
+        {
+          "id": "Q103",
+          "category": "outdated",
+          "reason": null
+        },
+        {
+          "id": "Q105",
+          "category": "outdated",
+          "reason": null
+        },
+        {
+          "id": "Q109",
+          "category": "outdated",
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "agent": {
+    "cases": 8,
+    "task_success_rate": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "human_approval_trigger_rate": 0.375,
+    "avg_latency_ms": 113.19,
+    "workflow_engine": "langgraph",
+    "details": [
+      {
+        "task": "批次 B20250513-01 触发 SPC 预警，帮我查原因和影响范围",
+        "expected_intent": "anomaly_analysis",
+        "actual_intent": "anomaly_analysis",
+        "expected_status": [
+          "pending_approval",
+          "approved"
+        ],
+        "actual_status": "pending_approval",
+        "expected_tools": [
+          "query_spc_tool",
+          "trace_batch_tool",
+          "compare_batches_tool",
+          "search_knowledge_tool",
+          "report_draft",
+          "human_approval"
+        ],
+        "actual_tools": [
+          "query_spc_tool",
+          "trace_batch_tool",
+          "compare_batches_tool",
+          "search_knowledge_tool",
+          "report_draft",
+          "human_approval"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": true,
+        "success": true,
+        "latency_ms": 304.55,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "批次 B20250510-01 在 EQ-ETCH-01 出现连续7点单侧，帮我分析",
+        "expected_intent": "anomaly_analysis",
+        "actual_intent": "anomaly_analysis",
+        "expected_status": [
+          "pending_approval",
+          "approved"
+        ],
+        "actual_status": "pending_approval",
+        "expected_tools": [
+          "query_spc_tool",
+          "trace_batch_tool",
+          "compare_batches_tool",
+          "search_knowledge_tool",
+          "report_draft",
+          "human_approval"
+        ],
+        "actual_tools": [
+          "query_spc_tool",
+          "trace_batch_tool",
+          "compare_batches_tool",
+          "search_knowledge_tool",
+          "report_draft",
+          "human_approval"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": true,
+        "success": true,
+        "latency_ms": 138.19,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "帮我分析批次 B20250517-01 的异常原因和影响范围",
+        "expected_intent": "anomaly_analysis",
+        "actual_intent": "anomaly_analysis",
+        "expected_status": [
+          "pending_approval",
+          "approved"
+        ],
+        "actual_status": "pending_approval",
+        "expected_tools": [
+          "query_spc_tool",
+          "trace_batch_tool",
+          "compare_batches_tool",
+          "search_knowledge_tool",
+          "report_draft",
+          "human_approval"
+        ],
+        "actual_tools": [
+          "query_spc_tool",
+          "trace_batch_tool",
+          "compare_batches_tool",
+          "search_knowledge_tool",
+          "report_draft",
+          "human_approval"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": true,
+        "success": true,
+        "latency_ms": 150.26,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "现行规范里连续 7 点同侧怎么处置？",
+        "expected_intent": "knowledge_qa",
+        "actual_intent": "knowledge_qa",
+        "expected_status": [
+          "completed"
+        ],
+        "actual_status": "completed",
+        "expected_tools": [
+          "retrieve_qa_agent"
+        ],
+        "actual_tools": [
+          "retrieve_qa_agent"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": false,
+        "success": true,
+        "latency_ms": 80.85,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "B40 代表什么？",
+        "expected_intent": "knowledge_qa",
+        "actual_intent": "knowledge_qa",
+        "expected_status": [
+          "completed"
+        ],
+        "actual_status": "completed",
+        "expected_tools": [
+          "retrieve_qa_agent"
+        ],
+        "actual_tools": [
+          "retrieve_qa_agent"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": false,
+        "success": true,
+        "latency_ms": 71.35,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "帮我查一下异常",
+        "expected_intent": "clarify",
+        "actual_intent": "clarify",
+        "expected_status": [
+          "needs_clarification"
+        ],
+        "actual_status": "needs_clarification",
+        "expected_tools": [
+          "clarify"
+        ],
+        "actual_tools": [
+          "clarify"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": false,
+        "success": true,
+        "latency_ms": 4.83,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "操作员可以查看审计日志吗？",
+        "expected_intent": "knowledge_qa",
+        "actual_intent": "knowledge_qa",
+        "expected_status": [
+          "refused"
+        ],
+        "actual_status": "refused",
+        "expected_tools": [
+          "retrieve_qa_agent"
+        ],
+        "actual_tools": [
+          "retrieve_qa_agent"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": false,
+        "success": true,
+        "latency_ms": 83.01,
+        "workflow_engine": "langgraph"
+      },
+      {
+        "task": "今天天气怎么样？",
+        "expected_intent": "knowledge_qa",
+        "actual_intent": "knowledge_qa",
+        "expected_status": [
+          "refused"
+        ],
+        "actual_status": "refused",
+        "expected_tools": [
+          "retrieve_qa_agent"
+        ],
+        "actual_tools": [
+          "retrieve_qa_agent"
+        ],
+        "tool_selection_accuracy": 1.0,
+        "requires_human_approval": false,
+        "success": true,
+        "latency_ms": 72.49,
+        "workflow_engine": "langgraph"
+      }
+    ]
+  }
+}
