@@ -12,8 +12,11 @@
 - **离线评估**：120 条黄金集（80 可回答、20 不可回答、10 旧版本陷阱、10 权限陷阱）+ 8 个 Agent 任务，覆盖检索消融、引用、忠实度、拒答、旧版本/权限泄漏、任务/工具选择准确率。
 - **可观测性与稳定性**：`X-Request-ID`/`X-Trace-ID`、JSONL trace、Prometheus `/metrics`、`X-Fault-Mode` 故障注入；支持向量库不可用、Rerank 超时、LLM 超时、工具超时四类降级。
 - **性能与成本**：Locust 压测脚本、P50/P95、吞吐、错误率、Token 指标、进程内 TTL 响应缓存与命中率统计。
+- **演示与看板**：Streamlit 看板覆盖知识问答、异常分析 Agent 与人工确认、评估/故障注入/压测/实时观测；提供三个场景的 CLI 演示脚本。
 
 ## 架构
+
+完整架构图见 [docs/architecture.md](docs/architecture.md)（包含总体架构、RAG 流程、LangGraph 状态图、评估与观测闭环）。
 
 ```text
 Streamlit / API 调用方
@@ -32,6 +35,13 @@ PostgreSQL + pgvector（可选）/ 本地 JSON 索引 / BM25 / Redis（可选）
 评估与监控：黄金集、trace、Prometheus 指标、性能报告
 ```
 
+## 项目文档
+
+- [系统设计方案（约 1 万字）](docs/FabCopilot_系统设计方案.md)
+- [架构图](docs/architecture.md)
+- [简历项目描述与面试表达](docs/resume_project_description.md)
+- [评估报告](reports/eval_report.md)｜[故障注入结果](reports/fault_injection.json)｜[性能与成本报告](reports/perf_report.md)
+
 ## 目录结构
 
 ```text
@@ -45,8 +55,9 @@ fabcopilot/
     tools/            # SPC、追溯、对比、知识检索、报告草稿
     eval/             # 指标与 RAGAS 适配
     observability/    # trace、Prometheus 指标
-  frontend/           # Streamlit 页面（后续迭代完善）
-  scripts/            # 数据生成、入库、评估、故障注入、Locust、性能汇总
+  frontend/           # Streamlit 看板（问答 / Agent / 评估监控）
+  scripts/            # 数据生成、入库、评估、故障注入、演示脚本、Locust、性能汇总
+  docs/               # 系统设计方案、架构图、简历项目描述
   data/               # 合成文档、业务表、问答集与本地索引
   tests/              # 测试
   reports/            # 评估、故障注入、性能报告
@@ -70,6 +81,22 @@ uvicorn app.main:app --port 8000
 ```
 
 打开 `http://127.0.0.1:8000/docs` 调试接口。离线默认配置：`LLM_PROVIDER=mock`、`EMBEDDING_PROVIDER=hash`，无需外部模型即可跑通全链路。
+
+启动 Streamlit 看板（另开终端，API 需已启动）：
+
+```bash
+streamlit run frontend/streamlit_app.py
+# 浏览器访问 http://localhost:8501
+```
+
+命令行演示三个场景（另开终端，API 需已启动）：
+
+```bash
+python scripts/demo_scenarios.py --scenario all --output reports/demo_transcript.md
+# 或单独运行：--scenario qa / agent / fault
+```
+
+演示脚本覆盖：① 规范问答与拒答边界（可回答、不可回答、权限陷阱）；② 批次异常分析 Agent + 报告草稿人工确认；③ 故障注入（LLM 超时回退、工具超时转人工确认）。
 
 ### 主要接口
 
@@ -130,5 +157,5 @@ python -m compileall -q app scripts
 
 ## 后续计划
 
-1. 完善 Streamlit 评测/监控看板与演示脚本；
+1. 在可用环境完成 Docker Compose 端到端验证与真实模型（Ollama/BGE）对比；
 2. 可选：Redis 缓存与限流、受控 NL2SQL、Langfuse/Phoenix 链路追踪。

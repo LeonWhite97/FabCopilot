@@ -175,7 +175,7 @@ supervisor → query_spc_tool → trace_batch_tool → compare_batches_tool
 | F7 | 评估 | 黄金集评测、检索消融、Agent 任务评测 | 已实现 |
 | F8 | 观测 | trace、Prometheus 指标、请求 ID、故障注入 | 已实现 |
 | F9 | 性能 | 压测脚本、P50/P95、RPS、Token、缓存命中 | 已实现 |
-| F10 | 前端 | Streamlit 评测/监控/问答看板 | 当前为占位页，规划完善 |
+| F10 | 前端 | Streamlit 评测/监控/问答看板 | 已实现（知识问答、异常分析、评估与监控、实时观测） |
 | F11 | 增强 | Redis 缓存与限流、受控 NL2SQL、Langfuse/Phoenix | 规划中，按时间取舍 |
 
 ### 5.2 非功能需求
@@ -887,7 +887,7 @@ docker compose exec ollama ollama pull qwen2.5:3b-instruct
 | Mock LLM 能力有限 | 答案多为抽取式拼接 | 生产切换 Ollama/私有化大模型 |
 | RAGAS 未启用 | 当前为 token overlap 启发式 | 安装 RAGAS/人工评审后补充 |
 | Docker 未实测 | 本地 daemon 不可用 | 在可用环境完成 Compose 端到端验证 |
-| Streamlit 占位 | 前端看板尚未完善 | Day 2 完成任务 |
+| Streamlit 看板 | 已实现基础看板与离线报告展示，样式与交互仍可打磨 | 后续迭代 UI/UX 与演示动线 |
 | 文档解析格式有限 | PDF/Word 依赖可选库，版式复杂时效果未知 | 增加版面解析、表格抽取、OCR |
 | 权限模型简单 | 角色白名单未接企业 SSO | 接入统一身份与细粒度权限 |
 | 长对话能力弱 | 当前为单轮问答 + 任务式 Agent | 增加会话状态、上下文压缩与多轮澄清 |
@@ -938,7 +938,7 @@ docker compose exec ollama ollama pull qwen2.5:3b-instruct
    - 4 类故障注入 + 降级验证 5/5 通过；
    - Locust 本地压测 2169 请求 0 失败，P95 310ms；
    - 明确区分本地合成基准与生产数据。
-4. **边界与下一步**：Mock/哈希仅用于离线可跑；生产切 BGE + Reranker + Ollama/pgvector + Redis；Streamlit 看板与 NL2SQL 是下一步。
+4. **边界与下一步**：Mock/哈希仅用于离线可跑；生产切 BGE + Reranker + Ollama/pgvector + Redis；受控 NL2SQL 与真实模型对比是下一步。
 
 ### 17.2 这个项目体现了什么能力
 
