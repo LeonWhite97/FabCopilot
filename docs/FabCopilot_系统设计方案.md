@@ -176,7 +176,7 @@ supervisor → query_spc_tool → trace_batch_tool → compare_batches_tool
 | F8 | 观测 | trace、Prometheus 指标、请求 ID、故障注入 | 已实现 |
 | F9 | 性能 | 压测脚本、P50/P95、RPS、Token、缓存命中 | 已实现 |
 | F10 | 前端 | Streamlit 评测/监控/问答看板 | 已实现（知识问答、异常分析、评估与监控、实时观测） |
-| F11 | 增强 | Redis 缓存与限流、受控 NL2SQL、Langfuse/Phoenix | 规划中，按时间取舍 |
+| F11 | 增强 | Redis 缓存与限流、受控 NL2SQL、链路追踪 | 已实现（Redis 自动回退内存；NL2SQL 白名单模板 + SQLite authorizer；本地 span + 可选 OTLP 上报） |
 
 ### 5.2 非功能需求
 

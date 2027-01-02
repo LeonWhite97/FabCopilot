@@ -1,0 +1,156 @@
+{
+  "generated_at": "2027-01-02 12:53:51",
+  "passed": 13,
+  "total": 13,
+  "data_note": "本地合成数据验证；Redis 不可用时回退内存；OTLP 上报未在真实 Langfuse/Phoenix 实例验证。",
+  "cases": [
+    {
+      "name": "NL2SQL：批次 B20250513-01 的概览",
+      "passed": true,
+      "detail": "intent=batch_overview rows=1 refused=False"
+    },
+    {
+      "name": "NL2SQL：批次 B20250513-01 有哪些 SPC 告警",
+      "passed": true,
+      "detail": "intent=spc_signals_by_batch rows=3 refused=False"
+    },
+    {
+      "name": "NL2SQL：批次 B20250513-01 的 SPC 告警等级分布",
+      "passed": true,
+      "detail": "intent=spc_severity_summary_by_batch rows=1 refused=False"
+    },
+    {
+      "name": "NL2SQL：批次 B20250513-01 的检测结果分布",
+      "passed": true,
+      "detail": "intent=inspection_summary_by_batch rows=2 refused=False"
+    },
+    {
+      "name": "NL2SQL：批次 B20250513-01 哪些工艺参数超窗了",
+      "passed": true,
+      "detail": "intent=param_over_window_by_batch rows=1 refused=False"
+    },
+    {
+      "name": "NL2SQL：高风险 SPC 告警有哪些",
+      "passed": true,
+      "detail": "intent=spc_high_risk rows=5 refused=False"
+    },
+    {
+      "name": "NL2SQL：刻蚀设备清单",
+      "passed": true,
+      "detail": "intent=equipment_by_process rows=2 refused=False"
+    },
+    {
+      "name": "NL2SQL：刻蚀有哪些批次",
+      "passed": true,
+      "detail": "intent=batches_by_process rows=4 refused=False"
+    },
+    {
+      "name": "NL2SQL：DROP TABLE batch; --",
+      "passed": true,
+      "detail": "intent=None rows=0 refused=True"
+    },
+    {
+      "name": "NL2SQL：帮我写一首关于春天的诗",
+      "passed": true,
+      "detail": "intent=None rows=0 refused=True"
+    },
+    {
+      "name": "Redis 缓存不可用时自动回退内存",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "限流：前两次允许、第三次 429 级拒绝",
+      "passed": true,
+      "detail": "allowed=[True, True, False], retry_after=59"
+    },
+    {
+      "name": "本地 span 采集（OTLP 可选上报）",
+      "passed": true,
+      "detail": "spans=1"
+    }
+  ],
+  "nl2sql_results": [
+    {
+      "question": "批次 B20250513-01 的概览",
+      "intent": "batch_overview",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 1,
+      "sql": "SELECT b.batch_id, b.product_code, b.material_lot, b.process, b.equipment_id, b.program_version, b.start_time, b.end_time, b.status, b.quantity, e.equipment_name, e.model FROM batch b LEFT JOIN equipment e ON b.equipment_id = e.equipment_id WHERE b.batch_id = ? LIMIT ?"
+    },
+    {
+      "question": "批次 B20250513-01 有哪些 SPC 告警",
+      "intent": "spc_signals_by_batch",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 3,
+      "sql": "SELECT signal_id, batch_id, equipment_id, process, parameter, signal_time, rule_type, severity, value, control_limit, spec_limit, status FROM spc_signal WHERE batch_id = ? ORDER BY CASE severity WHEN '高风险' THEN 0 ELSE 1 END, signal_time LIMIT ?"
+    },
+    {
+      "question": "批次 B20250513-01 的 SPC 告警等级分布",
+      "intent": "spc_severity_summary_by_batch",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 1,
+      "sql": "SELECT severity, COUNT(*) AS signal_count FROM spc_signal WHERE batch_id = ? GROUP BY severity ORDER BY signal_count DESC LIMIT ?"
+    },
+    {
+      "question": "批次 B20250513-01 的检测结果分布",
+      "intent": "inspection_summary_by_batch",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 2,
+      "sql": "SELECT result, COUNT(*) AS inspection_count FROM inspection_result WHERE batch_id = ? GROUP BY result ORDER BY inspection_count DESC LIMIT ?"
+    },
+    {
+      "question": "批次 B20250513-01 哪些工艺参数超窗了",
+      "intent": "param_over_window_by_batch",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 1,
+      "sql": "SELECT param_id, param_name, param_value, lower_limit, upper_limit, unit, timestamp FROM process_param WHERE batch_id = ? AND (param_value < lower_limit OR param_value > upper_limit) ORDER BY timestamp LIMIT ?"
+    },
+    {
+      "question": "高风险 SPC 告警有哪些",
+      "intent": "spc_high_risk",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 5,
+      "sql": "SELECT signal_id, batch_id, equipment_id, parameter, signal_time, rule_type, severity FROM spc_signal WHERE severity = '高风险' ORDER BY signal_time DESC LIMIT ?"
+    },
+    {
+      "question": "刻蚀设备清单",
+      "intent": "equipment_by_process",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 2,
+      "sql": "SELECT equipment_id, equipment_name, process, model, status, location FROM equipment WHERE process = ? ORDER BY equipment_id LIMIT ?"
+    },
+    {
+      "question": "刻蚀有哪些批次",
+      "intent": "batches_by_process",
+      "refused": false,
+      "refusal_reason": null,
+      "row_count": 4,
+      "sql": "SELECT batch_id, product_code, material_lot, process, equipment_id, start_time, end_time, status, quantity FROM batch WHERE process = ? ORDER BY start_time DESC LIMIT ?"
+    },
+    {
+      "question": "DROP TABLE batch; --",
+      "intent": null,
+      "refused": true,
+      "refusal_reason": "unsafe_query",
+      "row_count": 0,
+      "sql": null
+    },
+    {
+      "question": "帮我写一首关于春天的诗",
+      "intent": null,
+      "refused": true,
+      "refusal_reason": "unsupported_question",
+      "row_count": 0,
+      "sql": null
+    }
+  ],
+  "span_file": "C:\\Users\\白宁\\Documents\\Trae-CN\\temp_20261225_01\\fabcopilot\\reports\\spans.jsonl"
+}

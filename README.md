@@ -13,6 +13,7 @@
 - **可观测性与稳定性**：`X-Request-ID`/`X-Trace-ID`、JSONL trace、Prometheus `/metrics`、`X-Fault-Mode` 故障注入；支持向量库不可用、Rerank 超时、LLM 超时、工具超时四类降级。
 - **性能与成本**：Locust 压测脚本、P50/P95、吞吐、错误率、Token 指标、进程内 TTL 响应缓存与命中率统计。
 - **演示与看板**：Streamlit 看板覆盖知识问答、异常分析 Agent 与人工确认、评估/故障注入/压测/实时观测；提供三个场景的 CLI 演示脚本。
+- **Day 3 可选增强**：受控 NL2SQL（自然语言 → 白名单模板 → 参数化只读查询，SQLite authorizer 二次防护）；Redis 响应缓存与 API 限流（Redis 不可用自动回退内存）；本地 span 采集 + 可选 OTLP/HTTP 上报（Phoenix/Langfuse 兼容）。
 
 ## 架构
 
@@ -104,7 +105,8 @@ python scripts/demo_scenarios.py --scenario all --output reports/demo_transcript
 - `POST /api/v1/agent/run`：Agent 任务（如批次异常分析）
 - `POST /api/v1/agent/approve`：人工确认报告草稿
 - `GET /api/v1/health`、`GET /api/v1/ready`
-- `GET /api/v1/observability/summary`、`GET /api/v1/observability/traces`
+- `POST /api/v1/analytics/nl2sql`：受控问数（字段：`question`、`limit`）
+- `GET /api/v1/observability/summary`、`GET /api/v1/observability/traces`、`GET /api/v1/observability/spans`
 - `GET /metrics`：Prometheus 指标
 
 ### Docker Compose（完整依赖路径）
@@ -148,6 +150,42 @@ python scripts/perf_summary.py
 
 本地压测结果：总请求 2169，失败 0，吞吐约 23.79 RPS，`/chat` P50 220ms、P95 310ms、P99 850ms；固定 5 个问题循环时缓存命中率 99.74%，未命中缓存时平均输入约 103 Token、输出约 78 Token。完整口径见 [reports/perf_report.md](reports/perf_report.md)。
 
+## Day 3 可选增强
+
+### 受控 NL2SQL（白名单模板，不执行模型自由生成的 SQL）
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/analytics/nl2sql \
+  -H "Content-Type: application/json" \
+  -d '{"question": "批次 B20250513-01 哪些工艺参数超窗了", "limit": 10}'
+```
+
+- 仅支持白名单模板：批次概览、SPC 告警/等级分布、检测结果分布/记录、工艺参数超窗、设备清单、批次清单、高风险 SPC 告警；
+- 自然语言只用于意图识别与参数提取（批次号、工艺段），SQL 由模板生成并使用 `?` 参数绑定；
+- SQLite 内存库加载合成 CSV，`set_authorizer` 仅允许 SELECT 白名单表/列与聚合函数；
+- 拒绝分号、注释、DDL/DML 关键字；无法匹配模板时返回 `unsupported_question`，检测到危险输入返回 `unsafe_query`。
+
+### Redis 缓存与限流（自动回退内存）
+
+- 配置 `CACHE_BACKEND=redis` 启用 Redis 响应缓存；连接失败时 30 秒内自动回退进程内 TTL 缓存；
+- 配置 `RATE_LIMIT_ENABLED=true`、`RATE_LIMIT_REQUESTS=120`、`RATE_LIMIT_WINDOW_SECONDS=60` 启用固定窗口限流，超限返回 `429`、`Retry-After`、`X-RateLimit-*`；
+- 本地默认关闭限流、使用内存缓存，避免影响离线演示与压测；Docker Compose 默认启用 Redis 缓存与限流。
+
+### 链路追踪（本地 span + 可选 OTLP 上报）
+
+- `app/observability/tracing.py` 记录 RAG 检索/生成、NL2SQL 执行等 span 到 `reports/spans.jsonl`，可通过 `GET /api/v1/observability/spans` 查看；
+- 设置 `OTLP_TRACES_ENDPOINT`（如 Phoenix `http://localhost:6006/v1/traces` 或 Langfuse OTLP 地址）与 `OTLP_TRACES_HEADERS` 后，以 OTLP/HTTP JSON 后台上报，失败不影响主流程；
+- 说明：本地上报逻辑已实现并通过本地 span 验证，未连接真实 Langfuse/Phoenix 实例做端到端验证。
+
+本地验证：
+
+```bash
+python scripts/verify_day3.py   # 13/13 通过（NL2SQL、Redis 回退、限流、span）
+pytest
+```
+
+结果见 [reports/day3_enhancements.json](reports/day3_enhancements.json)。
+
 ## 测试
 
 ```bash
@@ -158,4 +196,4 @@ python -m compileall -q app scripts
 ## 后续计划
 
 1. 在可用环境完成 Docker Compose 端到端验证与真实模型（Ollama/BGE）对比；
-2. 可选：Redis 缓存与限流、受控 NL2SQL、Langfuse/Phoenix 链路追踪。
+2. 接入真实 Phoenix/Langfuse 实例验证 OTLP 上报与看板展示。

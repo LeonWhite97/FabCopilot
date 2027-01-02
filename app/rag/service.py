@@ -9,7 +9,8 @@ from typing import Any
 from app.core.config import Settings, get_settings
 from app.observability.metrics import record_rag
 from app.observability.trace import get_fault_mode, record_event
-from app.rag.cache import TTLCache
+from app.observability.tracing import span
+from app.rag.cache import build_cache
 from app.rag.llm import MockLLM, get_llm_client
 from app.rag.prompts import PROMPT_VERSION, REFUSAL_MESSAGES
 from app.rag.retrieval import RetrievalIndex
@@ -25,7 +26,7 @@ class RAGService:
         self.settings = settings or get_settings()
         self.index = index or RetrievalIndex()
         self.llm = llm or get_llm_client(self.settings)
-        self.cache = TTLCache(ttl_seconds=300, max_size=256)
+        self.cache = build_cache(self.settings)
 
     @staticmethod
     def build_citations(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -84,12 +85,13 @@ class RAGService:
                     cache_hit=True,
                 )
                 return cached_payload
-        results = self.index.retrieve(
-            query=question,
-            mode=mode,
-            user_role=user_role,
-            top_k=top_k,
-        )
+        with span("rag.retrieve", mode=mode, user_role=user_role, top_k=top_k or self.settings.rerank_top_k):
+            results = self.index.retrieve(
+                query=question,
+                mode=mode,
+                user_role=user_role,
+                top_k=top_k,
+            )
         assessment = self.index.assess_evidence(question, results, user_role=user_role)
 
         if not assessment.sufficient:
@@ -107,6 +109,7 @@ class RAGService:
                 "llm_fallback": False,
                 "degradations": degradations,
                 "cache_hit": False,
+                "cache_backend": getattr(self.cache, "backend", "memory"),
                 "token_usage": {"prompt_tokens": 0, "completion_tokens": 0},
                 "latency_ms": elapsed_ms,
             }
@@ -131,16 +134,23 @@ class RAGService:
             return payload
 
         llm_fallback = False
-        try:
-            if fault_mode == "llm_timeout":
-                raise TimeoutError("injected llm timeout")
-            answer, usage = await self.llm.generate(question, results)
-        except Exception:
-            fallback = MockLLM()
-            answer, usage = await fallback.generate(question, results)
-            usage["provider"] = "mock_fallback"
-            llm_fallback = True
-            degradations.append("llm_fallback")
+        with span(
+            "rag.generate",
+            model=getattr(self.llm, "name", "unknown"),
+            fault_mode=fault_mode or "none",
+            evidence_score=assessment.top_score,
+            citation_candidates=len(results),
+        ):
+            try:
+                if fault_mode == "llm_timeout":
+                    raise TimeoutError("injected llm timeout")
+                answer, usage = await self.llm.generate(question, results)
+            except Exception:
+                fallback = MockLLM()
+                answer, usage = await fallback.generate(question, results)
+                usage["provider"] = "mock_fallback"
+                llm_fallback = True
+                degradations.append("llm_fallback")
 
         citations = self.build_citations(results)
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
@@ -158,6 +168,7 @@ class RAGService:
             "llm_fallback": llm_fallback,
             "degradations": degradations,
             "cache_hit": False,
+            "cache_backend": getattr(self.cache, "backend", "memory"),
             "token_usage": {
                 "prompt_tokens": prompt_tokens,
                 "completion_tokens": completion_tokens,

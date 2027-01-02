@@ -22,6 +22,18 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://fabcopilot:fabcopilot@localhost:5432/fabcopilot"
     )
     redis_url: str = "redis://localhost:6379/0"
+    cache_backend: str = "memory"  # memory | redis（Redis 不可用时自动回退内存）
+    cache_ttl_seconds: int = 300
+    cache_max_size: int = 512
+
+    rate_limit_enabled: bool = False
+    rate_limit_requests: int = 120
+    rate_limit_window_seconds: int = 60
+
+    # 链路追踪：本地 span JSONL 始终记录；配置 OTLP 端点后可上报 Phoenix/Langfuse
+    tracing_enabled: bool = True
+    otlp_traces_endpoint: str | None = None
+    otlp_traces_headers: str | None = None  # JSON，例如 {"Authorization": "Basic ..."}
 
     llm_provider: str = "mock"
     ollama_base_url: str = "http://localhost:11434"

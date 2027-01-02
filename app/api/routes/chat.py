@@ -49,6 +49,7 @@ class ChatResponse(BaseModel):
     llm_fallback: bool = False
     degradations: list[str] = Field(default_factory=list)
     cache_hit: bool = False
+    cache_backend: str = "memory"
     token_usage: dict[str, int] = Field(default_factory=dict)
     latency_ms: float
     retrieved_chunks: list[dict] | None = None
